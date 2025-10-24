@@ -10,7 +10,7 @@ const CommentSection = ({ postId, comments = [], currentUser }) => {
     // fetch latest comments when component mounts
     const fetchComments = async () => {
       try {
-        const res = await fetch(`http://localhost:7500/api/posts/${postId}/comments`);
+        const res = await fetch(`https://mini-social-network-site-backend.vercel.app/api/posts/${postId}/comments`);
         const data = await res.json();
         setCommentList(data.comments || []);
       } catch (err) {
@@ -26,7 +26,7 @@ const CommentSection = ({ postId, comments = [], currentUser }) => {
   const onSubmit = async (data) => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:7500/api/posts/${postId}/comment`, {
+      const res = await fetch(`https://mini-social-network-site-backend.vercel.app/api/posts/${postId}/comment`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ text: data.text }),
@@ -47,7 +47,7 @@ const CommentSection = ({ postId, comments = [], currentUser }) => {
   const toggleCommentLike = async (commentId) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:7500/api/posts/${postId}/comment/${commentId}/like`, {
+      const res = await fetch(`https://mini-social-network-site-backend.vercel.app/api/posts/${postId}/comment/${commentId}/like`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });

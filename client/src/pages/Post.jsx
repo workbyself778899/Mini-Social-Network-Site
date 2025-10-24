@@ -9,7 +9,7 @@ const Post = () => {
   const [currentUser, setCurrentUser] = useState(null);
 
   const fetchPosts = async () => {
-    const res = await axios.get("http://localhost:7500/api/posts");
+    const res = await axios.get("https://mini-social-network-site-backend.vercel.app/api/posts");
     setPosts(res.data);
     
 

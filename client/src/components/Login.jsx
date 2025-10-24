@@ -13,7 +13,7 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await axios.post("http://localhost:7500/api/users/login", data);
+      const res = await axios.post("https://mini-social-network-site-back-git-2e64a0-axes-projects-1616aee9.vercel.app/api/users/login", data);
       localStorage.setItem("token", res.data.token);
       if (res.data.user) localStorage.setItem("user", JSON.stringify(res.data.user));
       navigate("/post");

@@ -11,7 +11,7 @@ const CreatePost = () => {
       const token = localStorage.getItem("token");
       // Map form fields to backend expected fields
       const payload = { content: data.content, image: data.imageUrl || data.image || "" };
-      const res = await axios.post("http://localhost:7500/api/posts", payload, {
+      const res = await axios.post("https://mini-social-network-site-backend.vercel.app/api/posts", payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 201) setMsg("Post created successfully!");

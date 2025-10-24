@@ -43,7 +43,7 @@ const EditProfile = ({ onClose }) => {
     console.log(data)
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.put("http://localhost:7500/api/users/update", data, {
+      const res = await axios.put("https://mini-social-network-site-backend.vercel.app/api/users/update", data, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

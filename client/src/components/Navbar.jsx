@@ -27,7 +27,7 @@ const Navbar = () => {
         if (!token) return;
         
         // fetch incoming requests count
-        const r = await axios.get('http://localhost:7500/api/users/me/requests', { headers: { Authorization: `Bearer ${token}` } });
+        const r = await axios.get('https://mini-social-network-site-backend.vercel.app/api/users/me/requests', { headers: { Authorization: `Bearer ${token}` } });
         setRequestsCount((r.data && r.data.length) || 0);
       } catch (err) {
         console.error('Fetch me failed', err);

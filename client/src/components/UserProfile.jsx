@@ -17,7 +17,7 @@ const UserProfile = ({ user, onUpdate }) => {
   const toggleFriend = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:7500/api/users/${user._id}/friend`, {
+      const res = await fetch(`https://mini-social-network-site-backend.vercel.app/api/users/${user._id}/friend`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });

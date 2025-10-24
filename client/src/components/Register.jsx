@@ -13,7 +13,7 @@ const Register = () => {
 const [showPassword, setShowPassword] = useState(false);
   const onSubmit = async (data) => {
     try {
-      const res = await axios.post("http://localhost:7500/api/users/register", data);
+      const res = await axios.post("https://mini-social-network-site-backend.vercel.app/api/users/register", data);
       setMsg("Registered successfully!");
       reset();
       setTimeout(() => navigate("/login"), 1000);
